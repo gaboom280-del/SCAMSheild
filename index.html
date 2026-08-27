@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScamShield V5.1</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #f1f5f9;
+            --card: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+        }
+
+        body.dark {
+            --background: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        header {
+            background: linear-gradient(135deg, #111827, #312e81);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 40px;
+        }
+
+        header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .container {
+            width: min(1000px, 94%);
+            margin: 30px auto;
+        }
+
+        /* TABS */
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #64748b;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tab:hover {
+            opacity: 0.9;
+        }
+
+        .tab.active {
+            background: var(--primary);
+        }
+
+        /* PANELS */
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* CARDS */
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        /* INPUTS */
+
+        textarea,
+        input {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--card);
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        textarea {
+            min-height: 220px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* BUTTONS */
+
+        .action {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 11px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .action:hover {
+            background: var(--primary-dark);
+        }
+
+        .secondary {
+            background: #64748b;
+        }
+
+        .danger {
+            background: #dc2626;
+        }
+
+        /* RESULTS */
+
+        .result {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .score {
+            text-align: center;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .score-number {
+            font-size: 60px;
+            font-weight: bold;
+        }
+
+        .low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .suspicious {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .very-high {
+            background: #7f1d1d;
+            color: white;
+        }
+
+        .box {
+            margin-top: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .box li {
+            margin-bottom: 10px;
+        }
+
+        /* CALLBACK WARNING */
+
+        .callback-warning {
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 14px;
+            background: #fff7ed;
+            border: 2px solid #fb923c;
+            color: #9a3412;
+        }
+
+        body.dark .callback-warning {
+            background: #431407;
+            color: #fed7aa;
+        }
+
+        /* EXAMPLES */
+
+        .examples {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .example {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--background);
+        }
+
+        .example:hover {
+            border-color: var(--primary);
+        }
+
+        /* HISTORY */
+
+        .history-item {
+            padding: 18px;
+            margin-top: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .history-item p {
+            word-break: break-word;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+        }
+
+        /* DISCLAIMER */
+
+        .disclaimer {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #fff7ed;
+            color: #9a3412;
+            font-size: 14px;
+        }
+
+        body.dark .disclaimer {
+            background: #431407;
+            color: #fed7aa;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+            .tabs {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .tabs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<header>
+
+    <h1>🛡️ ScamShield</h1>
+
+    <p>
+        Free scam message and website checker
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+        <button
+            class="tab active"
+            onclick="showTab('messageTab', this)">
+            💬 Message Checker
+        </button>
+
+        <button
+            class="tab"
+            onclick="showTab('urlTab', this)">
+            🔗 URL Scanner
+        </button>
+
+        <button
+            class="tab"
+            onclick="showTab('historyTab', this)">
+            🕘 History
+        </button>
+
+        <button
+            class="tab"
+            onclick="toggleDarkMode()">
+            🌙 Dark Mode
+        </button>
+
+    </div>
+
+
+    <!-- MESSAGE CHECKER -->
+
+    <section
+        id="messageTab"
+        class="panel active">
+
+        <div class="card">
+
+            <h2>💬 Message Checker</h2>
+
+            <p>
+                Paste a suspicious text message or email below.
+            </p>
+
+            <textarea
+                id="message"
+                maxlength="10000"
+                placeholder="Paste your suspicious message here...">
+            </textarea>
+
+            <button
+                class="action"
+                onclick="checkMessage()">
+                🔍 Analyse Message
+            </button>
+
+            <button
+                class="action secondary"
+                onclick="clearMessage()">
+                Clear
+            </button>
+
+
+            <div
+                id="messageResult"
+                class="result">
+            </div>
+
+
+            <h3>🧪 Test ScamShield</h3>
+
+            <div class="examples">
+
+                <div
+                    class="example"
+                    onclick="messageExample(1)">
+                    🚨 Fake bank message
+                </div>
+
+                <div
+                    class="example"
+                    onclick="messageExample(2)">
+                    🎁 Fake prize message
+                </div>
+
+                <div
+                    class="example"
+                    onclick="messageExample(3)">
+                    ☎️ Website + callback scam
+                </div>
+
+                <div
+                    class="example"
+                    onclick="messageExample(4)">
+                    🚨 Urgent phone verification
+                </div>
+
+                <div
+                    class="example"
+                    onclick="messageExample(5)">
+                    ✅ Normal message
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- URL SCANNER -->
+
+    <section
+        id="urlTab"
+        class="panel">
+
+        <div class="card">
+
+            <h2>🔗 URL Scanner</h2>
+
+            <p>
+                Check the technical characteristics of a website address.
+            </p>
+
+            <input
+                id="url"
+                maxlength="2048"
+                placeholder="https://example.com">
+
+            <button
+                class="action"
+                onclick="checkURL()">
+                🔍 Scan URL
+            </button>
+
+            <button
+                class="action secondary"
+                onclick="clearURL()">
+                Clear
+            </button>
+
+
+            <div
+                id="urlResult"
+                class="result">
+            </div>
+
+
+            <h3>🧪 Test a URL</h3>
+
+            <div class="examples">
+
+                <div
+                    class="example"
+                    onclick="urlExample(1)">
+                    🟢 https://example.com
+                </div>
+
+                <div
+                    class="example"
+                    onclick="urlExample(2)">
+                    🟠 http://bit.ly/example
+                </div>
+
+                <div
+                    class="example"
+                    onclick="urlExample(3)">
+                    🔴 http://192.168.1.50/login
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+
+    <section
+        id="historyTab"
+        class="panel">
+
+        <div class="card">
+
+            <h2>🕘 Scan History</h2>
+
+            <p>
+                Your scan history is stored locally in your browser.
+            </p>
+
+            <div id="history"></div>
+
+            <button
+                class="action danger"
+                onclick="clearHistory()">
+                🗑️ Clear History
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+        <strong>⚠️ Important:</strong>
+
+        ScamShield is an educational security tool.
+        It looks for suspicious patterns but cannot prove that
+        a message, website or phone number is genuine or fraudulent.
+
+        <br><br>
+
+        <strong>☎️ Callback warning:</strong>
+
+        A legitimate-looking website does not automatically make
+        a phone number or text message legitimate. If a message
+        asks you to call, find the organisation's phone number
+        independently.
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+// ==========================================
+// TAB SYSTEM
+// ==========================================
+
+function showTab(id, button) {
+
+    document
+        .querySelectorAll(".panel")
+        .forEach(panel => {
+
+            panel.classList.remove("active");
+
+        });
+
+
+    document
+        .querySelectorAll(".tab")
+        .forEach(tab => {
+
+            tab.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+
+    button.classList.add("active");
+}
+
+
+// ==========================================
+// MESSAGE CHECKER
+// ==========================================
+
+async function checkMessage() {
+
+    const message =
+        document
+        .getElementById("message")
+        .value
+        .trim();
+
+
+    if (!message) {
+
+        alert("Please enter a message.");
+
+        return;
+    }
+
+
+    const result =
+        document.getElementById(
+            "messageResult"
+        );
+
+
+    result.style.display = "block";
+
+
+    result.innerHTML = `
+        <div class="box">
+            🔎 Analysing message...
+        </div>
+    `;
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/check",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            message: message
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Something went wrong."
+            );
+        }
+
+
+        displayMessageResult(data);
+
+
+        saveHistory(
+            "Message",
+            message,
+            data.risk_score,
+            data.risk_level
+        );
+
+    }
+
+    catch (error) {
+
+        result.innerHTML = `
+            <div class="box">
+                ❌ ${escapeHTML(error.message)}
+            </div>
+        `;
+
+    }
+
+}
+
+
+// ==========================================
+// MESSAGE RESULT
+// ==========================================
+
+function displayMessageResult(data) {
+
+    const result =
+        document.getElementById(
+            "messageResult"
+        );
+
+
+    const score =
+        Number(data.risk_score);
+
+
+    const warnings =
+        data.warning_signs
+        .map(item => `
+
+            <li>
+
+                🚩
+                <strong>
+                    ${escapeHTML(item.category)}
+                </strong>
+
+                <br>
+
+                ${escapeHTML(item.message)}
+
+            </li>
+
+        `)
+        .join("");
+
+
+    const recommendations =
+        data.recommendations
+        .map(item => `
+
+            <li>
+                ${escapeHTML(item)}
+            </li>
+
+        `)
+        .join("");
+
+
+    // Detect callback warning
+
+    const callbackWarning =
+        data.warning_signs.some(
+            item =>
+                item.category ===
+                "Callback request"
+                ||
+                item.category ===
+                "Urgent callback"
+                ||
+                item.category ===
+                "Website + callback combination"
+                ||
+                item.category ===
+                "Pressure to call"
+        );
+
+
+    let callbackBox = "";
+
+
+    if (callbackWarning) {
+
+        callbackBox = `
+
+            <div class="callback-warning">
+
+                <h3>
+                    ☎️ Be especially careful with this call
+                </h3>
+
+                <p>
+
+                    This message appears to be trying
+                    to move you from a text message or
+                    website into a phone conversation.
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        A legitimate website does NOT
+                        automatically make the phone number
+                        legitimate.
+                    </strong>
+
+                </p>
+
+                <p>
+
+                    If you need to contact the organisation,
+                    find its number independently through
+                    its official website, app, statement
+                    or bank card.
+
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+
+    result.innerHTML = `
+
+        <div
+            class="score ${getRiskClass(score)}">
+
+            <div class="score-number">
+                ${score}/100
+            </div>
+
+            <h2>
+                ${getEmoji(score)}
+                ${escapeHTML(data.risk_level)}
+            </h2>
+
+        </div>
+
+
+        ${callbackBox}
+
+
+        <div class="box">
+
+            <h3>
+                🧠 Assessment
+            </h3>
+
+            <p>
+                ${escapeHTML(data.summary)}
+            </p>
+
+        </div>
+
+
+        <div class="box">
+
+            <h3>
+                🚩 Warning Signs
+            </h3>
+
+            <ul>
+
+                ${
+                    warnings ||
+                    "<li>No major warning signs detected.</li>"
+                }
+
+            </ul>
+
+        </div>
+
+
+        <div class="box">
+
+            <h3>
+                🛡️ Recommendations
+            </h3>
+
+            <ul>
+                ${recommendations}
+            </ul>
+
+        </div>
+
+
+        <button
+            class="action"
+            onclick="copyReport(
+                'Message',
+                ${score},
+                '${escapeAttribute(data.risk_level)}'
+            )">
+
+            📋 Copy Result
+
+        </button>
+
+    `;
+}
+
+
+// ==========================================
+// URL CHECKER
+// ==========================================
+
+async function checkURL() {
+
+    const url =
+        document
+        .getElementById("url")
+        .value
+        .trim();
+
+
+    if (!url) {
+
+        alert("Please enter a URL.");
+
+        return;
+    }
+
+
+    const result =
+        document.getElementById(
+            "urlResult"
+        );
+
+
+    result.style.display = "block";
+
+
+    result.innerHTML = `
+
+        <div class="box">
+            🔎 Scanning URL...
+        </div>
+
+    `;
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/check-url",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+                            url: url
+                        })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Something went wrong."
+            );
+        }
+
+
+        displayURLResult(data);
+
+
+        saveHistory(
+            "URL",
+            url,
+            data.risk_score,
+            data.risk_level
+        );
+
+    }
+
+    catch (error) {
+
+        result.innerHTML = `
+
+            <div class="box">
+
+                ❌
+                ${escapeHTML(error.message)}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+// ==========================================
+// URL RESULT
+// ==========================================
+
+function displayURLResult(data) {
+
+    const result =
+        document.getElementById(
+            "urlResult"
+        );
+
+
+    const score =
+        Number(data.risk_score);
+
+
+    const warnings =
+        data.warnings
+        .map(item => `
+
+            <li>
+                🚩 ${escapeHTML(item)}
+            </li>
+
+        `)
+        .join("");
+
+
+    const recommendations =
+        data.recommendations
+        .map(item => `
+
+            <li>
+                ${escapeHTML(item)}
+            </li>
+
+        `)
+        .join("");
+
+
+    result.innerHTML = `
+
+        <div
+            class="score ${getRiskClass(score)}">
+
+            <div class="score-number">
+                ${score}/100
+            </div>
+
+            <h2>
+                ${getEmoji(score)}
+                ${escapeHTML(data.risk_level)}
+            </h2>
+
+        </div>
+
+
+        <div class="box">
+
+            <h3>
+                🌐 Domain
+            </h3>
+
+            <p>
+                ${escapeHTML(data.domain)}
+            </p>
+
+        </div>
+
+
+        <div class="box">
+
+            <h3>
+                🚩 Findings
+            </h3>
+
+            <ul>
+
+                ${
+                    warnings ||
+                    "<li>No major structural warnings detected.</li>"
+                }
+
+            </ul>
+
+        </div>
+
+
+        <div class="box">
+
+            <h3>
+                🛡️ Recommendations
+            </h3>
+
+            <ul>
+                ${recommendations}
+            </ul>
+
+        </div>
+
+
+        <button
+            class="action"
+            onclick="copyReport(
+                'URL',
+                ${score},
+                '${escapeAttribute(data.risk_level)}'
+            )">
+
+            📋 Copy Result
+
+        </button>
+
+    `;
+}
+
+
+// ==========================================
+// HISTORY
+// ==========================================
+
+let history =
+    JSON.parse(
+        localStorage.getItem(
+            "scamShieldHistory"
+        ) || "[]"
+    );
+
+
+function saveHistory(
+    type,
+    text,
+    score,
+    level
+) {
+
+    history.unshift({
+
+        type: type,
+
+        text: text,
+
+        score: score,
+
+        level: level,
+
+        date:
+            new Date().toLocaleString()
+
+    });
+
+
+    history =
+        history.slice(0, 50);
+
+
+    localStorage.setItem(
+        "scamShieldHistory",
+        JSON.stringify(history)
+    );
+
+
+    displayHistory();
+}
+
+
+function displayHistory() {
+
+    const container =
+        document.getElementById(
+            "history"
+        );
+
+
+    if (!history.length) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+                🕘 No scans yet.
+            </div>
+
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        history
+        .map(item => `
+
+            <div class="history-item">
+
+                <strong>
+
+                    ${getEmoji(item.score)}
+
+                    ${item.score}/100
+
+                    —
+
+                    ${escapeHTML(item.level)}
+
+                </strong>
+
+                <p>
+
+                    <strong>
+                        ${escapeHTML(item.type)}
+                    </strong>
+
+                </p>
+
+                <p>
+                    ${escapeHTML(item.text)}
+                </p>
+
+                <small>
+                    ${escapeHTML(item.date)}
+                </small>
+
+            </div>
+
+        `)
+        .join("");
+}
+
+
+function clearHistory() {
+
+    if (
+        !confirm(
+            "Clear all scan history?"
+        )
+    ) {
+
+        return;
+    }
+
+
+    history = [];
+
+
+    localStorage.removeItem(
+        "scamShieldHistory"
+    );
+
+
+    displayHistory();
+}
+
+
+// ==========================================
+// TEST MESSAGES
+// ==========================================
+
+function messageExample(number) {
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    if (number === 1) {
+
+        box.value =
+            "URGENT! Your bank account will be closed today. Click here immediately and provide your security code.";
+
+    }
+
+
+    if (number === 2) {
+
+        box.value =
+            "Congratulations! You have won £5,000! Pay a £50 processing fee using a gift card to claim your prize.";
+
+    }
+
+
+    if (number === 3) {
+
+        box.value =
+            "Your account has been flagged. Please visit our official website and call us immediately on 0800 123 4567 to complete your security verification.";
+
+    }
+
+
+    if (number === 4) {
+
+        box.value =
+            "URGENT! Please call us now on 0800 123 4567. Your account has been suspended and you must verify your account by phone.";
+
+    }
+
+
+    if (number === 5) {
+
+        box.value =
+            "Hi Mum, I'll be home around 6pm tonight. See you later!";
+
+    }
+
+}
+
+
+// ==========================================
+// TEST URLS
+// ==========================================
+
+function urlExample(number) {
+
+    const box =
+        document.getElementById(
+            "url"
+        );
+
+
+    if (number === 1) {
+
+        box.value =
+            "https://example.com";
+
+    }
+
+
+    if (number === 2) {
+
+        box.value =
+            "http://bit.ly/example";
+
+    }
+
+
+    if (number === 3) {
+
+        box.value =
+            "http://192.168.1.50/login";
+
+    }
+
+}
+
+
+// ==========================================
+// DARK MODE
+// ==========================================
+
+function toggleDarkMode() {
+
+    document.body.classList.toggle(
+        "dark"
+    );
+
+
+    const enabled =
+        document.body.classList.contains(
+            "dark"
+        );
+
+
+    localStorage.setItem(
+        "scamShieldDark",
+        enabled
+    );
+
+}
+
+
+if (
+    localStorage.getItem(
+        "scamShieldDark"
+    ) === "true"
+) {
+
+    document.body.classList.add(
+        "dark"
+    );
+
+}
+
+
+// ==========================================
+// CLEAR INPUTS
+// ==========================================
+
+function clearMessage() {
+
+    document.getElementById(
+        "message"
+    ).value = "";
+
+
+    document.getElementById(
+        "messageResult"
+    ).style.display = "none";
+
+}
+
+
+function clearURL() {
+
+    document.getElementById(
+        "url"
+    ).value = "";
+
+
+    document.getElementById(
+        "urlResult"
+    ).style.display = "none";
+
+}
+
+
+// ==========================================
+// COPY REPORT
+// ==========================================
+
+function copyReport(
+    type,
+    score,
+    level
+) {
+
+    const text =
+
+        "ScamShield Report\n" +
+
+        "Type: " +
+        type +
+        "\n" +
+
+        "Risk Score: " +
+        score +
+        "/100\n" +
+
+        "Risk Level: " +
+        level +
+        "\n\n" +
+
+        "This is an automated security assessment. " +
+        "It does not prove that content is safe or malicious.";
+
+
+    navigator.clipboard
+        .writeText(text)
+        .then(() => {
+
+            alert(
+                "Report copied!"
+            );
+
+        });
+
+}
+
+
+// ==========================================
+// SECURITY
+// ==========================================
+
+function escapeHTML(text) {
+
+    return String(text)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+}
+
+
+function escapeAttribute(text) {
+
+    return String(text)
+        .replace(/'/g, "\\'");
+}
+
+
+// ==========================================
+// RISK DISPLAY
+// ==========================================
+
+function getRiskClass(score) {
+
+    if (score >= 75)
+        return "very-high";
+
+    if (score >= 50)
+        return "high";
+
+    if (score >= 25)
+        return "suspicious";
+
+    return "low";
+}
+
+
+function getEmoji(score) {
+
+    if (score >= 75)
+        return "🚨";
+
+    if (score >= 50)
+        return "🔴";
+
+    if (score >= 25)
+        return "🟠";
+
+    return "🟢";
+}
+
+
+// ==========================================
+// START
+// ==========================================
+
+displayHistory();
+
+</script>
+
+</body>
+</html>
